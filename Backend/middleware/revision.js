@@ -1,4 +1,4 @@
-// Revision counter: goes up on every change so clients know when to reload their data.
+﻿// Revision counter: goes up on every change so clients know when to reload their data.
 let rev = 1;
 const current = () => rev;
 const touch = res => { rev++; res.set('X-Rev', String(rev)); };

@@ -17,3 +17,4 @@ function fail(res, err) {
 }
 
 module.exports = { bad, fail };
+
