@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- Login and sign-up page -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="shared/images/favicon.svg">
+<title>Login – Bobby's Motorcycle Repair System Management</title>
+<link rel="stylesheet" href="shared/css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="logo">B</div>
+      <h1>Bobby's Motorcycle Repair</h1>
+      <p>Repair Management System · Gumamela, Balayan, Batangas</p>
+    </div>
+
+
+    <p class="help" style="text-align:center;margin:0 0 12px">New customer? Click <b>Customer Sign Up</b>, then log in anytime to see your repair.</p>
+
+    <div class="tabs">
+      <button id="tabLogin" class="on" type="button">Login</button>
+      <button id="tabReg" type="button">Customer Sign Up</button>
+    </div>
+
+    <!-- Login form -->
+    <form id="loginForm" autocomplete="on">
+      <div id="loginErr" class="err"></div>
+      <div class="field"><label for="lu">Username</label><input id="lu" name="username" required autofocus></div>
+      <div class="field"><label for="lp">Password</label><input id="lp" name="password" type="password" required></div>
+      <label class="showpw"><input type="checkbox" id="showPw"> Show password</label>
+      <button class="btn primary block" type="submit">Login</button>
+      <div class="demo">
+        <b>Default accounts</b> (change the passwords after first login):<br>
+        Owner: <code>owner</code> / <code>owner123</code>
+      </div>
+    </form>
+
+    <!-- Sign-up form (customers only) -->
+    <form id="regForm" style="display:none" autocomplete="off">
+      <div id="regErr" class="err"></div>
+      <div class="field"><label>Your name *</label><input name="name" required placeholder="e.g. Juan Dela Cruz"></div>
+      <div class="field"><label>Mobile number * <span class="opt">(11 digits)</span></label><input name="phone" required inputmode="numeric" placeholder="09XXXXXXXXX" oninput="this.value=this.value.replace(/\D/g,'').slice(0,11)"></div>
+      <div class="grid2">
+        <div class="field"><label>Choose a username *</label><input name="username" required placeholder="e.g. juan123"></div>
+        <div class="field"><label>Choose a password *</label><input name="password" type="password" required minlength="6" placeholder="6 or more characters"></div>
+      </div>
+      <p class="hint" style="margin:-4px 0 12px">Username: at least 4 letters or numbers (no spaces). Remember them to log in next time.</p>
+      <div class="grid2">
+        <div class="field"><label>Email</label><input name="email" type="email"></div>
+        <div class="field"><label>Address</label><input name="address"></div>
+      </div>
+      <button class="btn primary block" type="submit">Create my account</button>
+      <p class="hint" style="text-align:center">Owner accounts are created by the shop owner.</p>
+    </form>
+  </div>
+</div>
+<script src="shared/js/utils/validation.js"></script>
+<script src="shared/js/services/database.js"></script>
+<script src="shared/js/services/authService.js"></script>
+<script src="shared/js/services/signupService.js"></script>
+<script src="shared/js/pages/LoginPage.js"></script>
+<script src="shared/js/pages/SignupPage.js"></script>
+</body>
+</html>
